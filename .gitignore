@@ -1,0 +1,68 @@
+# AWS credentials and configuration
+.aws/
+credentials
+credentials.json
+aws_credentials*
+aws_config*
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Environment variables and secrets
+.env
+.env.*
+secrets/
+secrets.json
+tokens.json
+*.secret
+
+# Confidential assessment data
+clients/
+client_data/
+inventory/
+inventory.json
+raw_evidence/
+evidence/
+screenshots/
+reports/
+assessment_results/
+exports/
+private/
+logs/
+
+# Assessment documents and archives
+*.xlsx
+*.docx
+*.pdf
+*.zip
+*.7z
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+build/
+dist/
+*.egg-info/
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+
+# IDE and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
