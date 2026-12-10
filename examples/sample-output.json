@@ -1,0 +1,37 @@
+[
+  {
+    "resource": "demo-bucket",
+    "rule": "S3-001",
+    "title": "Bucket-level public access block",
+    "status": "PASS",
+    "recommendation": "Review bucket-level and account-level public access controls; enable appropriate blocks."
+  },
+  {
+    "resource": "demo-bucket",
+    "rule": "S3-002",
+    "title": "Default encryption configured",
+    "status": "PASS",
+    "recommendation": "Review default encryption configuration and organizational key requirements."
+  },
+  {
+    "resource": "demo-trail",
+    "rule": "CT-001",
+    "title": "Trail logging enabled",
+    "status": "REVIEW",
+    "recommendation": "Enable logging for the approved audit trail and validate delivery."
+  },
+  {
+    "resource": "demo-database",
+    "rule": "RDS-001",
+    "title": "Storage encryption enabled",
+    "status": "UNKNOWN",
+    "recommendation": "Plan an approved encrypted migration if required."
+  },
+  {
+    "resource": "demo-account",
+    "rule": "IAM-001",
+    "title": "Root MFA enabled",
+    "status": "PASS",
+    "recommendation": "Enable root MFA according to the account security policy."
+  }
+]

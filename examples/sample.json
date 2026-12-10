@@ -1,0 +1,6 @@
+[
+  {"id":"demo-bucket","service":"s3","block_public_acls":true,"ignore_public_acls":true,"block_public_policy":true,"restrict_public_buckets":true,"default_encryption":true},
+  {"id":"demo-trail","service":"cloudtrail","logging_enabled":false},
+  {"id":"demo-database","service":"rds"},
+  {"id":"demo-account","service":"iam","root_mfa_enabled":true}
+]

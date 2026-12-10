@@ -1,51 +1,32 @@
 # AWS Security Assessment Framework
 
-An open-source framework for AWS cloud security configuration auditing, compliance assessment, and security posture management.
+Early-stage, offline defensive AWS configuration review utility. The initial implementation evaluates manually prepared, normalized JSON configuration records; it does not contact AWS, enumerate resources, use credentials, or modify infrastructure.
 
-## Project Status
+## Quick start
 
-Under active development.
+Requires Python 3.9+; no third-party dependencies.
 
-## Objectives
+```sh
+python analyzer.py examples/sample.json
+python -m unittest discover -s tests -v
+```
 
-- AWS security configuration auditing
-- Read-only IAM assessment support
-- CIS AWS Foundations Benchmark mapping
-- Cloud resource inventory analysis
-- Security assessment blocker identification
-- Vulnerability management and reporting
-- Remediation and retest tracking
+## Implemented checks
 
-## Planned Service Coverage
+- S3 bucket-level public access block settings (all four switches).
+- S3 default encryption configuration reported by the inventory.
+- CloudTrail logging state.
+- RDS storage encryption state.
+- IAM root MFA status.
 
-- AWS IAM
-- Amazon EC2
-- AWS Lightsail
-- Amazon S3
-- Amazon VPC
-- Amazon RDS
-- AWS Lambda
-- AWS CloudTrail
-- Amazon CloudWatch
-- AWS KMS
+Input fields are normalized booleans supplied by the reviewer, not raw AWS CLI responses. Missing or invalid values yield UNKNOWN, not PASS. Results are configuration observations, not proof of exploitability or formal compliance. S3 default encryption alone does not establish encryption of every existing object. Bucket-level settings do not establish effective public exposure. No CIS compliance certification is claimed.
 
-## Technologies
+## Roadmap
 
-- Python
-- PowerShell
-- AWS CLI
-- Boto3
-- JSON
-- Excel and HTML reporting
+Additional service-specific configuration checks, including Lightsail, assessment permission blockers, verified compliance references and reporting. These are planned, not implemented.
 
-## Responsible Usage
+## Responsible use
 
-This project is intended exclusively for authorized defensive cloud security assessments.
+Assess only environments you are authorized to review. Never commit real customer data or secrets. The included example is synthetic.
 
-## Maintainer
-
-Rahul Patel
-
-## License
-
-MIT License planned.
+See LICENSE, SECURITY.md and CONTRIBUTING.md.
